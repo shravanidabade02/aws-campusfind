@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AWS CampusFind | Lost & Found</title>
+
+    <!-- CSS File -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">
+            <span>Campus</span>Find
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#lost-items">Lost Items</a>
+            <a href="#found-items">Found Items</a>
+            <a href="#report">Report Item</a>
+        </nav>
+
+        <a href="#report" class="nav-button">Report Now</a>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p class="tagline">CAMPUS LOST & FOUND PLATFORM</p>
+
+            <h1>
+                Lost Something?
+                <br>
+                <span>Let's Find It.</span>
+            </h1>
+
+            <p class="hero-description">
+                A simple platform to report lost items,
+                discover found belongings, and reconnect
+                students with their valuable things.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#lost-items" class="primary-button">
+                    Find Lost Items
+                </a>
+
+                <a href="#report" class="secondary-button">
+                    Report an Item
+                </a>
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+            <div class="hero-card">
+                <span class="hero-icon">🎒</span>
+                <h3>Lost & Found</h3>
+                <p>Your belongings deserve to come back home.</p>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- Statistics Section -->
+    <section class="stats">
+
+        <div class="stat-box">
+            <h2>100+</h2>
+            <p>Items Reported</p>
+        </div>
+
+        <div class="stat-box">
+            <h2>75+</h2>
+            <p>Items Recovered</p>
+        </div>
+
+        <div class="stat-box">
+            <h2>50+</h2>
+            <p>Happy Students</p>
+        </div>
+
+    </section>
+
+
+    <!-- Lost Items Section -->
+    <section class="items-section" id="lost-items">
+
+        <div class="section-heading">
+
+<!-- Search Section -->
+<div class="search-container">
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search by item name or location..."
+    >
+
+    <button type="button" id="searchButton">
+        Search
+    </button>
+
+    <button type="button" id="clearSearch">
+        Clear
+    </button>
+</div>
+
+<p id="searchMessage" class="search-message"></p>
+
+            <p class="tagline">SEARCH AND DISCOVER</p>
+            <h2>Recently Lost Items</h2>
+            <p>Browse items reported missing on campus.</p>
+        </div>
+
+        <div class="items-container">
+
+            <div class="item-card">
+                <div class="item-image">🎧</div>
+                <div class="item-details">
+                    <span class="status lost">LOST</span>
+                    <h3>Wireless Headphones</h3>
+                    <p>Location: College Library</p>
+                    <p>Date: 02 December 2026</p>
+                </div>
+            </div>
+
+            <div class="item-card">
+                <div class="item-image">📱</div>
+                <div class="item-details">
+                    <span class="status lost">LOST</span>
+                    <h3>Mobile Phone</h3>
+                    <p>Location: College Canteen</p>
+                    <p>Date: 01 December 2026</p>
+                </div>
+            </div>
+
+            <div class="item-card">
+                <div class="item-image">📚</div>
+                <div class="item-details">
+                    <span class="status lost">LOST</span>
+                    <h3>Notebook</h3>
+                    <p>Location: Classroom 204</p>
+                    <p>Date: 30 November 2026</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Found Items Section -->
+    <section class="items-section found-section" id="found-items">
+
+        <div class="section-heading">
+            <p class="tagline">HELP SOMEONE FIND IT</p>
+            <h2>Recently Found Items</h2>
+            <p>Check items that other students have found.</p>
+        </div>
+
+        <div class="items-container">
+
+            <div class="item-card">
+                <div class="item-image">⌚</div>
+                <div class="item-details">
+                    <span class="status found">FOUND</span>
+                    <h3>Wrist Watch</h3>
+                    <p>Location: Sports Ground</p>
+                    <p>Date: 02 December 2026</p>
+                </div>
+            </div>
+
+            <div class="item-card">
+                <div class="item-image">🔑</div>
+                <div class="item-details">
+                    <span class="status found">FOUND</span>
+                    <h3>Key Chain</h3>
+                    <p>Location: Parking Area</p>
+                    <p>Date: 01 December 2026</p>
+                </div>
+            </div>
+
+            <div class="item-card">
+                <div class="item-image">👛</div>
+                <div class="item-details">
+                    <span class="status found">FOUND</span>
+                    <h3>Wallet</h3>
+                    <p>Location: College Hall</p>
+                    <p>Date: 30 November 2026</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    
+<!-- Report Item Section -->
+<section class="report-section" id="report">
+
+    <div class="section-heading">
+        <p class="tagline">CONTRIBUTE TO YOUR CAMPUS</p>
+        <h2>Report a Lost or Found Item</h2>
+        <p>Share the details and help someone find their belongings.</p>
+    </div>
+
+    <form id="itemForm" class="report-form">
+
+        <div class="form-group">
+            <label for="itemStatus">Report Type</label>
+            <select id="itemStatus" name="status" required>
+                <option value="">Select report type</option>
+                <option value="LOST">I Lost an Item</option>
+                <option value="FOUND">I Found an Item</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="itemName">Item Name</label>
+            <input
+                type="text"
+                id="itemName"
+                name="item_name"
+                placeholder="Example: Black Wallet"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="itemLocation">Location</label>
+            <input
+                type="text"
+                id="itemLocation"
+                name="location"
+                placeholder="Where was it lost or found?"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="itemDate">Date</label>
+            <input
+                type="date"
+                id="itemDate"
+                name="date"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="itemDescription">Description</label>
+            <textarea
+                id="itemDescription"
+                name="description"
+                rows="4"
+                placeholder="Describe the item..."
+                required
+            ></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="contactEmail">Contact Email</label>
+            <input
+                type="email"
+                id="contactEmail"
+                name="contact_email"
+                placeholder="student@example.com"
+                required
+            >
+        </div>
+
+        <button type="submit" class="submit-button">
+            Submit Report
+        </button>
+
+        <p id="formMessage" class="form-message" aria-live="polite"></p>
+
+    </form>
+
+</section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <h2>CampusFind</h2>
+        <p>Connecting students with their lost belongings.</p>
+        <p>© 2026 AWS CampusFind. All rights reserved.</p>
+    </footer>
+
+
+    <!-- JavaScript File -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
